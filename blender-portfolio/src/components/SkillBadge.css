@@ -1,0 +1,29 @@
+.skill-badge {
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.skill-badge__top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.skill-badge__name { color: var(--text-primary); }
+.skill-badge__pct  { font-size: 0.68rem; }
+
+.skill-badge__bar-bg {
+  height: 3px;
+  background: var(--bg-input);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-badge__bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+.skill-badge__bar--blue  { background: var(--blue); }
+.skill-badge__bar--red   { background: var(--red); }
+.skill-badge__bar--green { background: var(--green); }

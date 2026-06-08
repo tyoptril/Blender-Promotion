@@ -1,0 +1,315 @@
+.home {
+  padding-top: 48px; /* navbar height */
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hero--visible { opacity: 1; }
+
+/* SVG viewport background */
+.vp-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0.5;
+}
+
+/* Corner labels */
+.hero__corner-tl,
+.hero__corner-tr {
+  position: absolute;
+  top: 12px;
+  display: flex;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  z-index: 2;
+}
+.hero__corner-tl { left: 16px; }
+.hero__corner-tr { right: 16px; }
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 6rem 4rem 4rem;
+  flex: 1;
+  min-height: 90vh;
+}
+
+.hero__left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeUp 0.8s 0.2s both;
+  max-width: 480px;
+  position: relative;
+  z-index: 3;
+}
+.hero__pre {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+}
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+.hero__typewriter {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--green);
+}
+.hero__desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 420px;
+}
+.hero__cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.btn {
+  padding: 8px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  border-radius: 3px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 1px solid;
+}
+.btn--primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.btn--primary:hover {
+  background: transparent;
+  color: var(--blue);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-light);
+  color: var(--text-secondary);
+}
+.btn--ghost:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* Character image */
+.hero__right {
+  position: absolute;
+  right: -40px;
+  bottom: 0;
+  top: 0;
+  width: 55%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  animation: fadeIn 1.2s 0.5s both;
+  z-index: 1;
+}
+
+.hero__img-frame {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 100%;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Invisible label, keep DOM but hide it */
+.frame-label {
+  display: none;
+}
+
+.hero__img {
+  width: 90%;
+  max-height: 95vh;
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  filter:
+    drop-shadow(0 0 60px rgba(68,136,255,0.25))
+    drop-shadow(0 0 120px rgba(68,136,255,0.10));
+  /* Fade out edges: left, right, and top */
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 70% 90% at 50% 80%,
+      black 40%,
+      transparent 100%
+    );
+  mask-image:
+    radial-gradient(
+      ellipse 70% 90% at 50% 80%,
+      black 40%,
+      transparent 100%
+    );
+}
+
+.axis-gizmo {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 3;
+  pointer-events: none;
+}
+.ag-x { color: var(--red); }
+.ag-y { color: var(--green); }
+.ag-z { color: var(--blue); }
+
+/* Viewport bottom bar */
+.hero__viewport-bar {
+  display: flex;
+  gap: 2rem;
+  padding: 6px 16px;
+  background: var(--bg-header);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── SHARED SECTION STYLES ── */
+.explain-section,
+.videos-section {
+  padding: 5rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.sh-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.sh-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.explain-intro {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.explain-intro code {
+  font-family: var(--font-mono);
+  color: var(--green);
+  background: rgba(68,204,68,0.08);
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 0.85em;
+}
+
+/* Blender explanation cards */
+.bcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.bcard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeUp 0.6s both;
+  transition: border-color 0.2s;
+}
+.bcard:hover { border-color: var(--blue); }
+.bcard__icon {
+  font-size: 1.5rem;
+  color: var(--blue);
+}
+.bcard__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.bcard__body {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Videos grid */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Scroll fade-in */
+.fade-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-section.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero__content { padding: 4rem 2rem 3rem; min-height: 80vh; }
+  .hero__right {
+    width: 70%;
+    right: -20px;
+    opacity: 0.5;
+  }
+  .videos-grid { grid-template-columns: 1fr; }
+  .explain-section, .videos-section { padding: 3rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .hero__right { display: none; }
+}
